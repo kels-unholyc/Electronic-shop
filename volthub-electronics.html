@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VoltHub — Electronics | Kenyatta Road</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --void: #0a0a0f;
+      --panel: #111118;
+      --border: #1e1e2e;
+      --volt: #00e5a0;
+      --volt-dim: rgba(0,229,160,0.1);
+      --muted: #6b6b80;
+      --text: #e8e8f0;
+      --sub: #a0a0b8;
+      --sans: 'Space Grotesk', sans-serif;
+      --mono: 'Space Mono', monospace;
+    }
+    body { background: var(--void); color: var(--text); font-family: var(--sans); min-height: 100vh; }
+
+    /* NAV */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 3rem; border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; background: rgba(10,10,15,0.95); backdrop-filter: blur(10px); z-index: 100;
+    }
+    .logo { font-family: var(--mono); font-size: 1.3rem; font-weight: 700; letter-spacing: -0.03em; }
+    .logo span { color: var(--volt); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--sub); font-size: 0.85rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--volt); }
+    .cart-btn {
+      display: flex; align-items: center; gap: 0.5rem;
+      background: var(--volt-dim); border: 1px solid var(--volt); color: var(--volt);
+      padding: 0.5rem 1.2rem; font-family: var(--mono); font-size: 0.8rem; cursor: pointer; transition: all 0.2s;
+    }
+    .cart-btn:hover { background: var(--volt); color: var(--void); }
+    .cart-count { background: var(--volt); color: var(--void); border-radius: 50%; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; }
+
+    /* HERO */
+    .hero {
+      padding: 6rem 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+      border-bottom: 1px solid var(--border); position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -50%; right: -10%; width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,229,160,0.06) 0%, transparent 70%); pointer-events: none;
+    }
+    .hero-tag { font-family: var(--mono); font-size: 0.7rem; color: var(--volt); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.5rem; }
+    .hero h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 700; line-height: 1.05; margin-bottom: 1.5rem; letter-spacing: -0.03em; }
+    .hero h1 span { color: var(--volt); }
+    .hero p { color: var(--sub); font-size: 1rem; line-height: 1.7; max-width: 40ch; margin-bottom: 2rem; font-weight: 300; }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      background: var(--volt); color: var(--void); padding: 0.9rem 2rem;
+      font-family: var(--mono); font-size: 0.85rem; font-weight: 700; text-decoration: none; transition: opacity 0.2s;
+    }
+    .hero-cta:hover { opacity: 0.9; }
+    .hero-visual {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .hero-stat {
+      border: 1px solid var(--border); padding: 1.5rem; background: var(--panel);
+    }
+    .stat-num { font-family: var(--mono); font-size: 2rem; font-weight: 700; color: var(--volt); margin-bottom: 0.25rem; }
+    .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* PRODUCTS */
+    .products-section { padding: 5rem 3rem; }
+    .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; }
+    .section-tag { font-family: var(--mono); font-size: 0.7rem; color: var(--volt); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .section-title { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; }
+    .product-count { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .product-card {
+      background: var(--void); padding: 1.5rem; transition: background 0.2s; cursor: pointer; position: relative;
+    }
+    .product-card:hover { background: var(--panel); }
+    .product-card:hover .add-to-cart { opacity: 1; }
+    .product-badge {
+      display: inline-block; font-family: var(--mono); font-size: 0.65rem; padding: 0.2rem 0.5rem;
+      border: 1px solid var(--volt); color: var(--volt); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .product-emoji { font-size: 3.5rem; margin-bottom: 1rem; display: block; }
+    .product-name { font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; letter-spacing: -0.01em; }
+    .product-spec { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.75rem; font-family: var(--mono); }
+    .product-price { font-family: var(--mono); font-size: 1.1rem; color: var(--volt); font-weight: 700; margin-bottom: 1rem; }
+    .add-to-cart {
+      width: 100%; padding: 0.65rem; background: var(--volt-dim); border: 1px solid var(--volt);
+      color: var(--volt); font-family: var(--mono); font-size: 0.75rem; cursor: pointer;
+      transition: all 0.2s; opacity: 0.7; font-weight: 700;
+    }
+    .add-to-cart:hover { background: var(--volt); color: var(--void); opacity: 1; }
+
+    /* CART */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 200; align-items: flex-start; justify-content: flex-end; }
+    .modal-overlay.open { display: flex; }
+    .cart-panel {
+      background: var(--panel); border-left: 1px solid var(--border); width: 440px; height: 100vh;
+      padding: 2.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1.5rem;
+    }
+    .cart-header { display: flex; justify-content: space-between; align-items: center; }
+    .cart-header h2 { font-family: var(--mono); font-size: 1.3rem; font-weight: 700; color: var(--volt); }
+    .close-btn { background: none; border: 1px solid var(--border); color: var(--sub); padding: 0.3rem 0.7rem; cursor: pointer; font-size: 1rem; transition: border-color 0.2s; }
+    .close-btn:hover { border-color: var(--volt); color: var(--volt); }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--border); }
+    .cart-item-name { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.25rem; }
+    .cart-item-price { font-family: var(--mono); color: var(--volt); font-size: 0.85rem; }
+    .remove-item { background: none; border: none; cursor: pointer; color: var(--muted); font-size: 1rem; transition: color 0.2s; }
+    .remove-item:hover { color: #ff4d4d; }
+    .cart-total { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 1.2rem; font-weight: 700; padding: 1rem 0; border-top: 1px solid var(--volt); color: var(--volt); }
+    .empty-cart { text-align: center; color: var(--muted); padding: 3rem 0; font-family: var(--mono); font-size: 0.9rem; }
+    .checkout-box { border: 1px solid var(--border); padding: 1.2rem; background: var(--void); }
+    .checkout-box h3 { font-family: var(--mono); font-size: 0.85rem; color: var(--volt); margin-bottom: 1rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .pay-row { margin-bottom: 0.75rem; }
+    .pay-label { font-family: var(--mono); font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.25rem; }
+    .pay-value { font-family: var(--mono); font-size: 1.2rem; font-weight: 700; color: var(--volt); }
+    .delivery-info { font-size: 0.8rem; color: var(--sub); line-height: 1.6; padding: 0.75rem; border-left: 2px solid var(--volt); margin-top: 0.75rem; }
+    .order-confirm { display: none; background: rgba(0,229,160,0.08); border: 1px solid var(--volt); padding: 1rem; font-size: 0.85rem; color: var(--volt); line-height: 1.6; font-family: var(--mono); }
+    .checkout-btn {
+      width: 100%; padding: 1rem; background: var(--volt); color: var(--void); border: none;
+      font-family: var(--mono); font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: opacity 0.2s; margin-top: 1rem;
+    }
+    .checkout-btn:hover { opacity: 0.9; }
+
+    footer { border-top: 1px solid var(--border); padding: 2.5rem 3rem; display: flex; justify-content: space-between; align-items: center; }
+    .footer-logo { font-family: var(--mono); font-size: 1rem; font-weight: 700; }
+    .footer-logo span { color: var(--volt); }
+    .footer-info { font-size: 0.8rem; color: var(--muted); text-align: right; line-height: 1.6; }
+
+    @media(max-width:768px){
+      nav{padding:1rem 1.5rem;} .nav-links{display:none;}
+      .hero{grid-template-columns:1fr; padding:3rem 1.5rem;}
+      .products-section{padding:3rem 1.5rem;} .cart-panel{width:100vw;}
+      footer{flex-direction:column;gap:1rem;text-align:center;} .footer-info{text-align:center;}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Volt<span>Hub</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Phones</a></li>
+    <li><a href="#">Laptops</a></li>
+    <li><a href="#">Audio</a></li>
+    <li><a href="#">Accessories</a></li>
+  </ul>
+  <button class="cart-btn" onclick="openCart()">
+    <span>Cart</span>
+    <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+
+<div class="hero">
+  <div>
+    <p class="hero-tag">// Juja's Tech Hub — 2026</p>
+    <h1>Power your<br/><span>every moment</span></h1>
+    <p>Quality electronics at honest prices. From smartphones to smart home — we stock what you need, right here on Kenyatta Road.</p>
+    <a href="#shop" class="hero-cta">Browse Products →</a>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-stat"><div class="stat-num">120+</div><div class="stat-label">Products in stock</div></div>
+    <div class="hero-stat"><div class="stat-num">24h</div><div class="stat-label">Fast delivery</div></div>
+    <div class="hero-stat"><div class="stat-num">100%</div><div class="stat-label">Genuine items</div></div>
+    <div class="hero-stat"><div class="stat-num">M-P</div><div class="stat-label">Mpesa accepted</div></div>
+  </div>
+</div>
+
+<section class="products-section" id="shop">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">// Inventory</div>
+      <div class="section-title">All Products</div>
+    </div>
+    <div class="product-count">12 items</div>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<footer>
+  <div class="footer-logo">Volt<span>Hub</span></div>
+  <div class="footer-info">Kenyatta Road, Juja · 0114728549<br/>Mon–Sat 8am–8pm · Sun 10am–5pm</div>
+</footer>
+
+<!-- CART -->
+<div class="modal-overlay" id="cartModal">
+  <div class="cart-panel">
+    <div class="cart-header">
+      <h2>// Cart</h2>
+      <button class="close-btn" onclick="closeCart()">✕</button>
+    </div>
+    <div id="cartItems"><p class="empty-cart">[ cart is empty ]</p></div>
+    <div class="cart-total" id="cartTotal" style="display:none">
+      <span>TOTAL</span><span id="totalAmount">KES 0</span>
+    </div>
+    <div class="checkout-box">
+      <h3>Payment</h3>
+      <div class="pay-row">
+        <div class="pay-label">M-Pesa Number</div>
+        <div class="pay-value">0114728549</div>
+      </div>
+      <div class="delivery-info">
+        📦 Delivery available · Kenyatta Road, Juja and surrounds<br/>
+        Use your full name as M-Pesa reference. We confirm within 30 mins.
+      </div>
+      <div class="order-confirm" id="orderConfirm">
+        &gt; ORDER_CONFIRMED<br/>
+        Send <span id="confirmAmount"></span> to 0114728549 via M-Pesa.<br/>
+        Reference: your full name.<br/>
+        We'll contact you shortly. ✓
+      </div>
+      <button class="checkout-btn" id="checkoutBtn" onclick="placeOrder()">Confirm Order</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const products = [
+    { id:1, name:"Samsung Galaxy A35", spec:"128GB · 6GB RAM · 5G", price:38500, emoji:"📱", badge:"NEW" },
+    { id:2, name:"Tecno Spark 30C", spec:"256GB · Android 14", price:18900, emoji:"📱", badge:"POPULAR" },
+    { id:3, name:"iPhone 13 (Refurb)", spec:"128GB · Excellent condition", price:72000, emoji:"📱", badge:"REFURB" },
+    { id:4, name:"HP 250 G9 Laptop", spec:"Intel i5 · 8GB · 512GB SSD", price:68000, emoji:"💻", badge:"IN STOCK" },
+    { id:5, name:"Lenovo IdeaPad Slim 3", spec:"Ryzen 5 · 16GB · 512GB", price:74500, emoji:"💻", badge:"IN STOCK" },
+    { id:6, name:"Sony WH-1000XM4", spec:"Noise cancelling · Bluetooth 5.0", price:28000, emoji:"🎧", badge:"PREMIUM" },
+    { id:7, name:"JBL Flip 6 Speaker", spec:"Bluetooth · Waterproof · 12hr battery", price:12500, emoji:"🔊", badge:"HOT" },
+    { id:8, name:"Logitech MX Keys Combo", spec:"Keyboard + Mouse · Wireless", price:14800, emoji:"⌨️", badge:"BUNDLE" },
+    { id:9, name:"Samsung 27\" Monitor", spec:"FHD IPS · 75Hz · HDMI", price:22000, emoji:"🖥️", badge:"IN STOCK" },
+    { id:10, name:"Anker 65W GaN Charger", spec:"3-port · USB-C + USB-A", price:3800, emoji:"🔌", badge:"FAST" },
+    { id:11, name:"Sandisk 1TB SSD", spec:"USB 3.2 · 1050MB/s · Portable", price:9500, emoji:"💾", badge:"IN STOCK" },
+    { id:12, name:"Ring Light 12\"", spec:"3 colour modes · Phone holder included", price:4200, emoji:"💡", badge:"CREATOR" },
+  ];
+
+  let cart = [];
+
+  const grid = document.getElementById('productGrid');
+  products.forEach(p => {
+    grid.innerHTML += `
+      <div class="product-card">
+        <span class="product-badge">${p.badge}</span>
+        <span class="product-emoji">${p.emoji}</span>
+        <div class="product-name">${p.name}</div>
+        <div class="product-spec">${p.spec}</div>
+        <div class="product-price">KES ${p.price.toLocaleString()}</div>
+        <button class="add-to-cart" onclick="addToCart(${p.id})">+ Add to Cart</button>
+      </div>`;
+  });
+
+  function addToCart(id) {
+    const p = products.find(x => x.id === id);
+    const ex = cart.find(x => x.id === id);
+    if (ex) ex.qty++;
+    else cart.push({...p, qty:1});
+    updateCartUI(); openCart();
+  }
+
+  function removeFromCart(id) { cart = cart.filter(x => x.id !== id); updateCartUI(); }
+
+  function updateCartUI() {
+    const count = cart.reduce((s,x) => s + x.qty, 0);
+    document.getElementById('cartCount').textContent = count;
+    const itemsDiv = document.getElementById('cartItems');
+    const totalDiv = document.getElementById('cartTotal');
+    if (cart.length === 0) {
+      itemsDiv.innerHTML = '<p class="empty-cart">[ cart is empty ]</p>';
+      totalDiv.style.display = 'none';
+    } else {
+      let html = '', total = 0;
+      cart.forEach(x => {
+        total += x.price * x.qty;
+        html += `<div class="cart-item">
+          <div><div class="cart-item-name">${x.name} × ${x.qty}</div>
+          <div class="cart-item-price">KES ${(x.price*x.qty).toLocaleString()}</div></div>
+          <button class="remove-item" onclick="removeFromCart(${x.id})">✕</button>
+        </div>`;
+      });
+      itemsDiv.innerHTML = html;
+      totalDiv.style.display = 'flex';
+      document.getElementById('totalAmount').textContent = `KES ${total.toLocaleString()}`;
+    }
+  }
+
+  function placeOrder() {
+    if (!cart.length) return alert('Cart is empty!');
+    const total = cart.reduce((s,x) => s + x.price * x.qty, 0);
+    document.getElementById('confirmAmount').textContent = `KES ${total.toLocaleString()}`;
+    document.getElementById('orderConfirm').style.display = 'block';
+    document.getElementById('checkoutBtn').textContent = '> ORDER_PLACED ✓';
+    document.getElementById('checkoutBtn').style.background = '#2e7d32';
+    document.getElementById('checkoutBtn').style.color = '#fff';
+    cart = []; updateCartUI();
+  }
+
+  function openCart() { document.getElementById('cartModal').classList.add('open'); }
+  function closeCart() { document.getElementById('cartModal').classList.remove('open'); }
+  document.getElementById('cartModal').addEventListener('click', function(e){ if(e.target===this) closeCart(); });
+</script>
+</body>
+</html>
